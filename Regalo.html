@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Luis ❤️ Alejandra</title>
+
+<style>
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#ff6b81;
+  --muted:#9aa7bf;
+}
+
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  background: radial-gradient(900px 400px at 10% 10%, rgba(255,107,129,0.08), transparent),
+              linear-gradient(180deg,#071226,#07121a);
+  color:#e6eef8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.card{
+  max-width:700px;
+  width:100%;
+  background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));
+  border-radius:16px;
+  padding:26px;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+header{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.badge{
+  width:64px;
+  height:64px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),#ffd6a5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  color:#fff;
+}
+
+h1{margin:0;font-size:22px;}
+.lead{margin:6px 0 0;color:var(--muted);font-size:14px;}
+
+.main{
+  margin-top:22px;
+  background:rgba(255,255,255,0.04);
+  border-radius:14px;
+  padding:24px;
+  text-align:center;
+}
+
+.main p{
+  font-size:18px;
+  line-height:1.6;
+}
+
+button{
+  margin-top:18px;
+  padding:12px 20px;
+  border-radius:12px;
+  border:1px solid rgba(255,107,129,0.3);
+  background:linear-gradient(90deg,rgba(255,107,129,.15),rgba(255,215,166,.05));
+  color:var(--accent);
+  font-weight:700;
+  cursor:pointer;
+}
+
+footer{
+  margin-top:20px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* confetti */
+.confetti{
+  position:fixed;
+  pointer-events:none;
+  font-size:16px;
+  animation:fall 1.8s ease-out forwards;
+}
+
+@keyframes fall{
+  from{transform:translateY(-20px);opacity:1;}
+  to{transform:translateY(100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <header>
+    <div class="badge">❤️</div>
+    <div>
+      <h1>Para Alejandra</h1>
+      <div class="lead">3 años y 4 meses contigo</div>
+    </div>
+  </header>
+
+  <div class="main" id="message">
+    <p>
+      Alejandra,<br><br>
+      no hay un solo día en el que no agradezca tenerte en mi vida.<br>
+      Estos 3 años y 4 meses contigo han sido mi lugar seguro,
+      mi risa favorita y mi mejor decisión.
+      <br><br>
+      — Luis
+    </p>
+
+    <button id="surprise">Toca aquí 💌</button>
+  </div>
+
+  <footer>
+    Hoy más que ayer, menos que mañana.
+  </footer>
+</div>
+
+<script>
+const surpriseBtn = document.getElementById('surprise');
+const message = document.getElementById('message');
+
+const finalMessage = `
+<p>
+Alejandra,<br><br>
+Si volviera a empezar,<br>
+te elegiría otra vez.<br>
+Sin dudar.<br><br>
+Te amo.
+<br><br>
+— Luis ❤️
+</p>
+`;
+
+surpriseBtn.addEventListener('click',()=>{
+  message.innerHTML = finalMessage;
+  launchConfetti();
+});
+
+function launchConfetti(){
+  const icons = ['❤️','✨','💫','💖'];
+  for(let i=0;i<24;i++){
+    const c = document.createElement('div');
+    c.className='confetti';
+    c.textContent = icons[Math.floor(Math.random()*icons.length)];
+    c.style.left = Math.random()*window.innerWidth+'px';
+    c.style.top = '-10px';
+    c.style.fontSize = (14+Math.random()*14)+'px';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1800);
+  }
+}
+</script>
+
+</body>
+</html>
